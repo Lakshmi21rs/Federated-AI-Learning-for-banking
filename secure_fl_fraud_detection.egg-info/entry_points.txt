@@ -1,0 +1,3 @@
+[console_scripts]
+fl-client = run_client:main
+fl-server = run_server:main

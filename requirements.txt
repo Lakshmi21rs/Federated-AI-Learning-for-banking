@@ -1,0 +1,43 @@
+ # Core FL and ML Libraries
+torch==1.13.1
+torchvision==0.14.1
+tensorflow==2.11.0
+flwr[simulation]==1.3.0
+scikit-learn==1.2.0
+numpy==1.24.1
+pandas==1.5.3
+
+# Privacy Libraries
+opacus==1.4.0
+diffprivlib==0.6.0
+tenseal==0.3.14
+cryptography==39.0.1
+pycryptodome==3.17.0
+
+# Web Framework and API
+flask==2.2.3
+fastapi==0.95.0
+uvicorn==0.20.0
+pydantic==1.10.6
+
+# Database
+psycopg2-binary==2.9.5
+sqlalchemy==2.0.7
+redis==4.5.4
+
+# Development and Testing
+pytest==7.2.2
+black==23.1.0
+flake8==6.0.0
+jupyter==1.0.0
+
+# Visualization
+matplotlib==3.7.1
+seaborn==0.12.2
+plotly==5.13.1
+
+# Utilities
+pyyaml==6.0
+python-dotenv==1.0.0
+click==8.1.3
+tqdm==4.65.0

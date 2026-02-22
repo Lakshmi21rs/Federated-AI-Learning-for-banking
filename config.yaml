@@ -1,0 +1,95 @@
+# Federated Learning Configuration for Fraud Detection
+# ======================================================
+
+# Server Configuration
+server:
+  host: "localhost"
+  port: 8080
+  rounds: 10
+  min_clients: 3
+  max_clients: 10
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  
+# Privacy Settings
+privacy:
+  differential_privacy:
+    enabled: true  # Disabled for testing - enable after HE works
+    epsilon: 1.0
+    delta: 1e-5
+    max_grad_norm: 1.0
+    noise_multiplier: 1.1
+  
+  homomorphic_encryption:
+    enabled: true
+    # CRITICAL FIX: Safe parameters to prevent overflow
+    poly_modulus_degree: 4096  # CHANGED from 8192
+    coeff_mod_bit_sizes: 28    # CHANGED from [60, 40, 40, 60] - single value is safer
+    scale: 20                   # CHANGED from 40 - this means 2^20 scale
+    
+# Model Architecture
+model:
+  architecture: "FraudDetectionNN"
+  input_size: 30
+  hidden_sizes: [128, 64, 32]
+  dropout_rate: 0.2
+  learning_rate: 0.001
+  batch_size: 64
+  
+# Data Configuration
+data:
+  data_path: "data/creditcard.csv"
+  train_split: 0.8
+  validation_split: 0.1
+  test_split: 0.1
+  test_size: 0.2
+  val_size: 0.1
+  balance_data: true
+  scale_features: true
+  random_state: 42
+  
+# Federated Learning Settings
+federated:
+  num_rounds: 10
+  local_epochs: 3
+  min_clients: 3
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+
+# Security Settings
+security:
+  secure_aggregation: false
+  audit_logging: true
+  enable_attack_detection: true
+  max_malicious_clients: 2
+  reputation_threshold: 0.3
+  poison_threshold: 0.5
+  
+# Database Configuration
+database:
+  host: "localhost"
+  port: 5432
+  name: "fl_fraud_detection"
+  user: "fl_user"
+  password: "fl_password"
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  file_path: "logs/application.log"
+  max_file_size: "10MB"
+  backup_count: 5
+
+# Client Configuration
+client:
+  timeout: 300
+  retry_attempts: 3
+
+# Strategy Configuration (Added for compatibility)
+strategy:
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_fit_clients: 3
+  min_evaluate_clients: 3
+  min_available_clients: 3
